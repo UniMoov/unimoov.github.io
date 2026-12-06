@@ -3,7 +3,7 @@
 // Tout tourne dans le navigateur : rien n'est envoyé nulle part.
 // ==========================================================
 (() => {
-  const root = document.getElementById('demoApp');
+  const root = document.getElementById('app');
   if (!root) return;
 
   // ---------- Textes de la démo (5 langues) ----------
@@ -160,35 +160,86 @@
     }
   };
 
-  const lang = () => (L[document.documentElement.lang] ? document.documentElement.lang : 'fr');
+
+  // Textes de la page (hors application)
+  const P = {
+    fr: { arrival: 'Arrivée', pickup: 'Départ', requests: 'Demandes', pBack: 'Retour au site', pSignup: 'Me pré-inscrire', pEyebrow: 'Démo interactive', pTitle: 'Teste Uni-Moov comme si tu y étais',
+      pLead: "Utilise l'écran comme ton téléphone. Toutes les données sont fictives.", pFake: 'Données fictives', pHelp: 'Ta mission', pGo: "C'est parti",
+      mTitle: 'Ta mission', mProg: '{n} sur 4', m1: 'Confirme un trajet « À confirmer »', m2: 'Accepte un passager sur ton trajet retour',
+      m3: 'Envoie un message à Nathan', m4: 'Active le mode pause dans ton profil',
+      win: 'Bravo, tu as tout testé ! 🎉', winS: 'Prêt·e pour la vraie version ?', winCta: 'Je me pré-inscris', restart: 'Recommencer',
+      pageTitle: 'Démo · Uni-Moov', appAria: "Démo de l'application Uni-Moov", lang: 'Langue', priceTag: 'Prix de ta part' },
+    en: { arrival: 'Arrival', pickup: 'Departure', requests: 'Requests', pBack: 'Back to site', pSignup: 'Pre-register', pEyebrow: 'Interactive demo', pTitle: 'Try Uni-Moov as if you were there',
+      pLead: 'Use the screen like your phone. All data is fictional.', pFake: 'Fictional data', pHelp: 'Your mission', pGo: "Let's go",
+      mTitle: 'Your mission', mProg: '{n} of 4', m1: 'Confirm a ride marked “To confirm”', m2: 'Accept a passenger on your return ride',
+      m3: 'Send a message to Nathan', m4: 'Turn on pause mode in your profile',
+      win: 'Well done, you tried it all! 🎉', winS: 'Ready for the real thing?', winCta: 'Pre-register', restart: 'Start over',
+      pageTitle: 'Demo · Uni-Moov', appAria: 'Uni-Moov app demo', lang: 'Language', priceTag: 'Your share' },
+    es: { arrival: 'Llegada', pickup: 'Salida', requests: 'Solicitudes', pBack: 'Volver al sitio', pSignup: 'Preinscribirme', pEyebrow: 'Demo interactiva', pTitle: 'Prueba Uni-Moov como si estuvieras allí',
+      pLead: 'Usa la pantalla como tu móvil. Todos los datos son ficticios.', pFake: 'Datos ficticios', pHelp: 'Tu misión', pGo: '¡Vamos!',
+      mTitle: 'Tu misión', mProg: '{n} de 4', m1: 'Confirma un trayecto «Por confirmar»', m2: 'Acepta un pasajero en tu trayecto de vuelta',
+      m3: 'Envía un mensaje a Nathan', m4: 'Activa el modo pausa en tu perfil',
+      win: '¡Bravo, lo has probado todo! 🎉', winS: '¿Listo/a para la versión real?', winCta: 'Me preinscribo', restart: 'Empezar de nuevo',
+      pageTitle: 'Demo · Uni-Moov', appAria: 'Demo de la app Uni-Moov', lang: 'Idioma', priceTag: 'Tu parte' },
+    it: { arrival: 'Arrivo', pickup: 'Partenza', requests: 'Richieste', pBack: 'Torna al sito', pSignup: 'Preiscrivimi', pEyebrow: 'Demo interattiva', pTitle: 'Prova Uni-Moov come se fossi lì',
+      pLead: 'Usa lo schermo come il tuo telefono. Tutti i dati sono fittizi.', pFake: 'Dati fittizi', pHelp: 'La tua missione', pGo: 'Via!',
+      mTitle: 'La tua missione', mProg: '{n} su 4', m1: 'Conferma un tragitto «Da confermare»', m2: 'Accetta un passeggero sul tuo ritorno',
+      m3: 'Invia un messaggio a Nathan', m4: 'Attiva la modalità pausa nel profilo',
+      win: 'Bravo, hai provato tutto! 🎉', winS: 'Pronto/a per la versione vera?', winCta: 'Mi preiscrivo', restart: 'Ricomincia',
+      pageTitle: 'Demo · Uni-Moov', appAria: "Demo dell'app Uni-Moov", lang: 'Lingua', priceTag: 'La tua quota' },
+    de: { arrival: 'Ankunft', pickup: 'Abfahrt', requests: 'Anfragen', pBack: 'Zurück zur Website', pSignup: 'Voranmelden', pEyebrow: 'Interaktive Demo', pTitle: 'Teste Uni-Moov, als wärst du dabei',
+      pLead: 'Bediene den Bildschirm wie dein Handy. Alle Daten sind fiktiv.', pFake: 'Fiktive Daten', pHelp: 'Deine Mission', pGo: "Los geht's",
+      mTitle: 'Deine Mission', mProg: '{n} von 4', m1: 'Bestätige eine Fahrt „Zu bestätigen“', m2: 'Nimm jemanden auf deiner Rückfahrt mit',
+      m3: 'Schreib Nathan eine Nachricht', m4: 'Aktiviere den Pausenmodus im Profil',
+      win: 'Super, du hast alles getestet! 🎉', winS: 'Bereit für die echte Version?', winCta: 'Jetzt voranmelden', restart: 'Neu starten',
+      pageTitle: 'Demo · Uni-Moov', appAria: 'Demo der Uni-Moov-App', lang: 'Sprache', priceTag: 'Dein Anteil' }
+  };
+  for (const l in P) Object.assign(L[l], P[l]);
+
+  // ---------- Langue ----------
+  const LANGS = Object.keys(L);
+  const store = {
+    get() { try { return localStorage.getItem('um-lang'); } catch (e) { return null; } },
+    set(v) { try { localStorage.setItem('um-lang', v); } catch (e) { /* stockage indisponible */ } }
+  };
+  let lang = (() => {
+    const saved = store.get();
+    if (LANGS.includes(saved)) return saved;
+    for (const p of navigator.languages || [navigator.language || 'fr']) {
+      const c = String(p).slice(0, 2).toLowerCase();
+      if (LANGS.includes(c)) return c;
+    }
+    return 'fr';
+  })();
+
   const tr = (k, vars) => {
-    let s = L[lang()][k] ?? L.fr[k] ?? k;
+    let s = L[lang][k] ?? L.fr[k] ?? k;
     if (vars) for (const v in vars) s = s.replace('{' + v + '}', vars[v]);
     return s;
   };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const money = n => new Intl.NumberFormat(lang(), { style: 'currency', currency: 'EUR' }).format(n);
+  const money = n => new Intl.NumberFormat(lang, { style: 'currency', currency: 'EUR' }).format(n);
   const dayDate = (w, d) => new Date(2027, 0, 11 + w * 7 + d);        // semaine du lundi 11 janvier 2027
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
-  const dayLong = (w, d) => cap(dayDate(w, d).toLocaleDateString(lang(), { weekday: 'long', day: 'numeric', month: 'long' }));
-  const dayShort = (w, d) => dayDate(w, d).toLocaleDateString(lang(), { weekday: 'short', day: 'numeric', month: 'short' });
-  const hm = m => new Date(2027, 0, 11, Math.floor(m / 60), m % 60).toLocaleTimeString(lang(), { hour: 'numeric', minute: '2-digit' });
-  const ico = (id, cls = '') => `<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
+  const dayLong = (w, d) => cap(dayDate(w, d).toLocaleDateString(lang, { weekday: 'long', day: 'numeric', month: 'long' }));
+  const dayShort = (w, d) => dayDate(w, d).toLocaleDateString(lang, { weekday: 'short', day: 'numeric', month: 'short' });
+  const hm = m => new Date(2027, 0, 11, Math.floor(m / 60), m % 60).toLocaleTimeString(lang, { hour: 'numeric', minute: '2-digit' });
+  const ico = id => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
 
   // ---------- Données fictives ----------
   const fresh = () => ({
     screen: 'home', param: null, history: [], week: 0, paused: false,
     roles: { passenger: true, driver: true }, live: 4,
     trips: [
-      { id: 't1', w: 0, d: 0, at: 480, dur: 14, dir: 'out', role: 'p', driver: 'Nathan', from: 'Sévrier', status: 'confirmed', price: 1.12, live: true },
+      { id: 't1', w: 0, d: 0, at: 480, dur: 14, dir: 'out', role: 'p', driver: 'Nathan', from: 'Sévrier', status: 'confirmed', price: 1.12 },
       { id: 't2', w: 0, d: 0, at: 1050, dur: 32, dir: 'ret', role: 'd', status: 'pending',
-        reqs: [{ n: 'Hugo', rate: '4,8', extra: 2, gain: 0.84, st: 'pending' }, { n: 'Inès', rate: '4,6', extra: 3, gain: 0.68, st: 'pending' }] },
+        reqs: [{ n: 'Hugo', rate: '4,8', extra: 2, gain: 0.84, st: 'pending', from: 'Seynod' }, { n: 'Inès', rate: '4,6', extra: 3, gain: 0.68, st: 'pending', from: 'Parking Bonlieu' }] },
       { id: 't3', w: 0, d: 1, at: 600, dur: 18, dir: 'out', role: 'p', driver: 'Inès', from: 'Cran-Gevrier', status: 'pending', price: 0.96 },
       { id: 't4', w: 0, d: 2, at: 480, dur: 14, dir: 'out', role: 'p', driver: 'Nathan', from: 'Sévrier', status: 'pending', price: 1.12 },
       { id: 't5', w: 0, d: 3, at: 1020, dur: 20, dir: 'ret', role: 'p', driver: 'Hugo', from: 'Seynod', status: 'confirmed', price: 0.88 },
       { id: 't6', w: 1, d: 0, at: 480, dur: 14, dir: 'out', role: 'p', driver: 'Nathan', from: 'Sévrier', status: 'pending', price: 1.12 },
       { id: 't7', w: 1, d: 1, at: 1080, dur: 30, dir: 'ret', role: 'd', status: 'pending',
-        reqs: [{ n: 'Chloé', rate: '4,9', extra: 4, gain: 0.92, st: 'pending' }] },
+        reqs: [{ n: 'Chloé', rate: '4,9', extra: 4, gain: 0.92, st: 'pending', from: 'Meythet' }] },
       { id: 't8', w: 1, d: 3, at: 600, dur: 18, dir: 'out', role: 'p', driver: 'Inès', from: 'Cran-Gevrier', status: 'pending', price: 0.96 }
     ],
     convs: [
@@ -198,22 +249,47 @@
       { id: 'c4', kind: 'dm', with: 'Hugo', unread: 0, msgs: [{ who: 'Hugo', k: 'd1' }], rep: 3 },
       { id: 'c5', kind: 'dm', with: 'Inès', unread: 0, msgs: [{ who: 'Inès', k: 'i1' }], rep: 0 }
     ],
-    typing: null
+    typing: null,
+    done: {}
   });
   let S = fresh();
   const trip = id => S.trips.find(x => x.id === id);
   const conv = id => S.convs.find(x => x.id === id);
 
-  const driverStatus = t => {
+  const status = t => {
+    if (t.role !== 'd') return t.status;
     if (t.reqs.some(r => r.st === 'pending')) return 'pending';
     return t.reqs.some(r => r.st === 'accepted') ? 'confirmed' : 'none';
   };
-  const status = t => (t.role === 'd' ? driverStatus(t) : t.status);
   const chip = st => {
-    const cls = st === 'confirmed' ? 'chip chip-green' : st === 'refused' || st === 'none' ? 'chip chip-grey' : 'chip';
-    return `<span class="${cls}">${st === 'confirmed' ? ico('i-check') : ''}${tr(st)}</span>`;
+    const cls = { confirmed: 'ok', refused: 'off', none: 'off', paused: 'wait' }[st] || '';
+    return `<span class="a-chip ${cls}">${st === 'confirmed' ? ico('i-check') : ''}${tr(st)}</span>`;
   };
   const tripTitle = t => `${tr(t.dir)} · ${dayShort(t.w, t.d)}`;
+
+  // ---------- Mission ----------
+  function complete(step) {
+    if (S.done[step]) return;
+    S.done[step] = true;
+    renderMission();
+  }
+  function renderMission() {
+    const n = Object.keys(S.done).length;
+    const items = ['m1', 'm2', 'm3', 'm4'].map((k, i) => {
+      const ok = S.done[i + 1];
+      return `<li class="${ok ? 'done' : ''}"><span class="n">${ok ? ico('i-check') : i + 1}</span><span class="txt">${tr(k)}</span></li>`;
+    }).join('');
+    const html = `<div class="d-mission-head"><b>${tr('mTitle')}</b><span>${tr('mProg', { n })}</span></div>
+      <div class="d-progress"><i style="width:${n * 25}%"></i></div>
+      <ol class="d-tips">${items}</ol>
+      ${n === 4 ? `<div class="d-win"><b>${tr('win')}</b><p>${tr('winS')}</p><a class="d-btn" href="index.html#preinscription">${tr('winCta')}${ico('i-arrow')}</a></div>` : ''}
+      <div class="d-mission-actions">
+        ${n < 4 ? `<a class="d-btn d-btn-primary" href="index.html#preinscription">${tr('winCta')}${ico('i-arrow')}</a>` : ''}
+        <button type="button" class="d-btn d-btn-outline" data-restart>${ico('i-reset')}${tr('restart')}</button>
+      </div>`;
+    document.querySelectorAll('[data-mission]').forEach(el => { el.innerHTML = html; });
+    document.querySelectorAll('[data-count]').forEach(el => { el.textContent = `${n}/4`; });
+  }
 
   // ---------- Navigation interne ----------
   const go = (screen, param = null) => { S.history.push([S.screen, S.param]); S.screen = screen; S.param = param; render(true); };
@@ -222,126 +298,135 @@
 
   let toastTimer;
   const toast = msg => {
-    const el = root.querySelector('.dm-toast');
+    const el = root.querySelector('.a-toast');
     if (!el) return;
     el.textContent = msg; el.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
   };
 
-  // ---------- Carte schématique ----------
-  const map = (stops, h = 150) => {
-    const pts = [[210, 30], ...Array.from({ length: stops }, (_, i) => [120 - i * 12 + (i % 2) * 30, 64 + i * 16]), [160, h - 34]];
-    const path = pts.map((p, i) => (i ? 'L' : 'M') + p.join(' ')).join(' ');
-    const mid = pts.slice(1, -1).map((p, i) =>
-      `<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="#fff" stroke="#6C47F0" stroke-width="2"/><text x="${p[0]}" y="${p[1] + 3.5}" font-size="9" font-weight="700" text-anchor="middle" fill="#6C47F0" font-family="Outfit, sans-serif">${i + 1}</text>`).join('');
-    return `<div class="map dm-map${animMap ? ' dm-anim' : ''}" style="height:${h}px"><svg viewBox="0 0 280 ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <g stroke="#DCD3FF" stroke-width="10" fill="none"><path d="M-10 30 L300 55"/><path d="M-10 ${h - 45} L300 ${h - 60}"/><path d="M70 -10 L85 ${h + 10}"/><path d="M200 -10 L190 ${h + 10}"/></g>
-      <path d="M0 ${h - 15} Q80 ${h - 28} 150 ${h - 18} T280 ${h - 22} V${h} H0z" fill="#E4EEFB"/>
-      <path d="${path}" stroke="#6C47F0" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" class="dm-route"/>
-      <circle cx="${pts[0][0]}" cy="${pts[0][1]}" r="10" fill="#6C47F0"/>${mid}
-      <circle cx="${pts.at(-1)[0]}" cy="${pts.at(-1)[1]}" r="10" fill="#6C47F0"/></svg></div>`;
-  };
+  // ---------- Carte schématique (lac d'Annecy stylisé) ----------
+  function map(stops) {
+    const pts = [[318, 34], [250, 70], [196, 96], [150, 118], [96, 160]];
+    const route = [pts[0], ...pts.slice(1, 1 + stops), pts[4]];
+    const d = route.map((p, i) => (i ? 'L' : 'M') + p.join(' ')).join(' ');
+    const mid = route.slice(1, -1).map((p, i) =>
+      `<circle cx="${p[0]}" cy="${p[1]}" r="11" fill="#fff" stroke="#6C47F0" stroke-width="3"/><text x="${p[0]}" y="${p[1] + 4.5}" font-size="12" font-weight="700" text-anchor="middle" fill="#6C47F0" font-family="Outfit, sans-serif">${i + 1}</text>`).join('');
+    return `<div class="a-map"><svg viewBox="0 0 390 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path d="M300 200 C290 160 320 140 360 130 C380 126 400 120 400 120 V200 Z" fill="#D6E6FB"/>
+      <g stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round"><path d="M-10 52 L400 82"/><path d="M-10 150 L300 128"/><path d="M72 -10 L104 210"/><path d="M226 -10 L208 210"/><path d="M330 -10 L300 120"/></g>
+      <g stroke="#DCD3FF" stroke-width="5" fill="none"><path d="M-10 102 L400 110"/><path d="M150 -10 L160 210"/></g>
+      <path d="${d}" stroke="#6C47F0" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="a-route-line"/>
+      <circle cx="${route[0][0]}" cy="${route[0][1]}" r="13" fill="#6C47F0"/><path d="M${route[0][0] - 6} ${route[0][1] + 3} h12 v-4 l-2-4 h-8 l-2 4z" fill="#fff"/>
+      ${mid}
+      <circle cx="${route.at(-1)[0]}" cy="${route.at(-1)[1]}" r="13" fill="#6C47F0"/><path d="M${route.at(-1)[0] - 7} ${route.at(-1)[1] - 1} l7-4 7 4-7 4z" fill="#fff"/>
+    </svg></div>`;
+  }
 
   // ---------- Écrans ----------
-  const head = title => `<div class="dm-head"><button type="button" class="dm-back" data-act="back" aria-label="${tr('back')}">${ico('i-back')}</button><span>${esc(title)}</span></div>`;
+  const bar = (title, extra = '') => `<div class="a-bar"><button type="button" class="a-iconbtn" data-act="back" aria-label="${tr('back')}">${ico('i-back')}</button>${extra}<h2>${esc(title)}</h2></div>`;
 
   function screenHome() {
     const lt = trip('t1');
     const visible = S.trips.filter(t => t.w === S.week && (t.role === 'p' ? S.roles.passenger : S.roles.driver));
     const days = [...new Set(visible.map(t => t.d))].sort();
-    const list = days.length ? days.map(d => `<div class="s-day">${dayLong(S.week, d)}</div>` +
+    const list = days.length ? days.map(d => `<div class="a-day">${dayLong(S.week, d)}</div>` +
       visible.filter(t => t.d === d).sort((a, b) => a.at - b.at).map(t => {
-        const st = S.paused && status(t) === 'pending' ? 'paused' : status(t);
-        const who = t.role === 'd'
+        const raw = status(t);
+        const st = S.paused && raw === 'pending' ? 'paused' : raw;
+        const meta = t.role === 'd'
           ? `${tr('youDrive')} · ${t.reqs.filter(r => r.st !== 'declined').map(r => r.n).join(', ') || '—'}`
           : `${tr('withDriver', { n: t.driver })} · ${money(t.price)}`;
-        return `<button type="button" class="s-trip dm-trip${st === 'refused' || st === 'none' ? ' dim' : ''}" data-act="trip" data-id="${t.id}">
-          <div class="s-row"><span class="t">${ico(t.role === 'd' ? 'i-car-o' : 'i-walk')}${hm(t.at)}</span>${chip(st)}</div>
-          <div class="r">${tr(t.dir === 'out' ? 'routeOut' : 'routeRet')}</div>
-          <div class="who">${who}</div></button>`;
-      }).join('')).join('') : `<p class="dm-empty">${tr('empty')}</p>`;
+        return `<button type="button" class="a-trip${raw === 'refused' || raw === 'none' ? ' a-dim' : ''}" data-act="trip" data-id="${t.id}">
+          <div class="a-trip-top"><span class="a-time">${ico(t.role === 'd' ? 'i-car-o' : 'i-walk')}${hm(t.at)}</span>${chip(st)}</div>
+          <div class="a-route">${tr(t.dir === 'out' ? 'routeOut' : 'routeRet')}</div>
+          <div class="a-meta">${meta}</div></button>`;
+      }).join('')).join('') : `<p class="a-empty">${tr('empty')}</p>`;
 
-    return `<div class="dm-scroll">
-      <div class="s-row"><span class="s-hello">${tr('hello')}</span>
-        <button type="button" class="s-wallet" data-act="tab" data-to="profile">${ico('i-piggy')}${money(12.4)}</button></div>
-      <button type="button" class="s-link" data-act="pause">${ico(S.paused ? 'i-play' : 'i-pause')}${tr(S.paused ? 'resume' : 'pause')}</button>
-      ${S.paused ? `<div class="dm-banner">${ico('i-pause')}<div><b>${tr('pausedT')}</b><small>${tr('pausedS')}</small></div></div>` : ''}
-      ${lt.status === 'confirmed' && S.roles.passenger ? `<button type="button" class="s-live" data-act="trip" data-id="t1">
-        <span class="av">N</span>
-        <div><b>${tr('liveT', { t: hm(lt.at) })}</b><small>${S.live > 0 ? tr('liveS', { n: 'Nathan', m: S.live }) : tr('liveArr', { n: 'Nathan' })}</small></div>
-        ${ico('i-chev', 'chev')}</button>` : ''}
-      <button type="button" class="s-card" data-act="go" data-to="rank">
-        <span class="sq">${ico('i-chart')}</span>
-        <div><b>${tr('rankT')}</b><small>${tr('rankS')}</small></div><span class="rank">3</span></button>
-      <div class="s-title">${tr('week')}</div>
-      <div class="s-tabs dm-tabs" role="tablist">
+    return `<div class="a-scroll">
+      <div class="a-top"><div><small>${dayLong(0, 0)}</small><h1>${tr('hello')}</h1></div>
+        <button type="button" class="a-wallet" data-act="tab" data-to="profile">${ico('i-piggy')}${money(12.4)}</button></div>
+      <button type="button" class="a-pause" data-act="pause">${ico(S.paused ? 'i-play' : 'i-pause')}${tr(S.paused ? 'resume' : 'pause')}</button>
+      ${S.paused ? `<div class="a-banner">${ico('i-pause')}<div><b>${tr('pausedT')}</b><small>${tr('pausedS')}</small></div></div>` : ''}
+      ${lt.status === 'confirmed' && S.roles.passenger ? `<button type="button" class="a-live" data-act="trip" data-id="t1">
+        <span class="a-av">N</span>
+        <div><b><span class="a-pulse"></span>${tr('liveT', { t: hm(lt.at) })}</b><small>${S.live > 0 ? tr('liveS', { n: 'Nathan', m: S.live }) : tr('liveArr', { n: 'Nathan' })}</small></div>
+        ${ico('i-chev')}</button>` : ''}
+      <button type="button" class="a-card" data-act="go" data-to="rank">
+        <span class="a-sq">${ico('i-chart')}</span><div><b>${tr('rankT')}</b><small>${tr('rankS')}</small></div><span class="big">3</span></button>
+      <div class="a-h">${tr('week')}</div>
+      <div class="a-seg" role="tablist">
         <button type="button" role="tab" aria-selected="${S.week === 0}" data-act="week" data-w="0">${tr('thisweek')}</button>
         <button type="button" role="tab" aria-selected="${S.week === 1}" data-act="week" data-w="1">${tr('nextweek')}</button>
       </div>
-      <div class="${S.paused ? 'dm-paused' : ''}">${list}</div>
+      ${list}
     </div>`;
   }
 
   function screenTrip(id) {
     const t = trip(id);
     const st = status(t);
-    let body = `<div class="s-row"><span class="s-big">${hm(t.at)}</span>${chip(st)}</div><div class="s-sub">${tr('dur', { m: t.dur })}</div>`;
+    let body = `<div class="a-sheet-top"><span class="t">${hm(t.at)}</span>${chip(S.paused && st === 'pending' ? 'paused' : st)}</div>
+      <div class="a-sub">${tr(t.dir === 'out' ? 'routeOut' : 'routeRet')} · ${tr('dur', { m: t.dur })}</div>`;
+    let actions = '';
 
     if (t.role === 'p') {
-      const pick = t.dir === 'out' ? t.at - t.dur : t.at;
-      body += `<div class="s-gain">${tr('youPay', { p: money(t.price) })}</div>`;
+      const home = t.dir === 'out' ? t.at - t.dur + 4 : t.at + t.dur - 4;
+      body += `<div class="a-price">${ico('i-piggy')}${tr('youPay', { p: money(t.price) })}</div>`;
       const steps = [
-        `<div class="step"><span class="dot fill">${ico('i-car')}</span><div><b>${t.driver}</b><small>${t.from} · ${hm(pick - 8)}</small></div></div>`,
-        `<div class="step"><span class="dot">1</span><div><b>${tr('you')}</b><small>${tr('home')} · ${hm(t.dir === 'out' ? pick : t.at + t.dur)}</small></div></div>`,
-        `<div class="step"><span class="dot fill">${ico('i-cap')}</span><div><b>${tr('campus')}</b><small>${hm(t.dir === 'out' ? t.at : t.at)}</small></div></div>`
+        `<div class="a-step"><span class="a-dot fill">${ico('i-car')}</span><div><b>${t.driver}</b><small>${t.from}</small></div><span class="r">${hm(t.dir === 'out' ? t.at - t.dur : t.at + t.dur)}</span></div>`,
+        `<div class="a-step"><span class="a-dot">1</span><div><b>${tr('you')}</b><small>${tr('home')}</small></div><span class="r">${hm(home)}</span></div>`,
+        `<div class="a-step"><span class="a-dot fill">${ico('i-cap')}</span><div><b>${tr('campus')}</b><small>${tr(t.dir === 'out' ? 'arrival' : 'pickup')}</small></div><span class="r">${hm(t.at)}</span></div>`
       ];
       if (t.dir === 'ret') steps.reverse();
-      body += steps.join('');
+      body += `<div class="a-steps">${steps.join('')}</div>`;
       if (st === 'pending') {
-        body += `<button type="button" class="s-btn" data-act="accept" data-id="${t.id}"${S.paused ? ' disabled' : ''}>${tr('accept')}</button>
-                 <button type="button" class="s-btn-link" data-act="refuse" data-id="${t.id}">${tr('refuse')}</button>`;
+        actions = `<button type="button" class="a-btn ghost" data-act="refuse" data-id="${t.id}">${tr('refuse')}</button>
+                   <button type="button" class="a-btn pri" data-act="accept" data-id="${t.id}"${S.paused ? ' disabled' : ''}>${ico('i-check')}${tr('accept')}</button>`;
       } else if (st === 'confirmed') {
-        body += `<button type="button" class="s-btn dm-outline" data-act="chat-trip" data-id="${t.id}">${ico('i-msg')}${tr('write', { n: t.driver })}</button>`;
+        actions = `<button type="button" class="a-btn sec" data-act="chat-trip" data-id="${t.id}">${ico('i-msg')}${tr('write', { n: t.driver })}</button>`;
       }
     } else {
       const gain = t.reqs.filter(r => r.st === 'accepted').reduce((a, r) => a + r.gain, 0);
-      body += `<div class="s-gain">${tr('youGet', { p: money(gain) })}</div>`;
-      body += `<div class="step"><span class="dot fill">${ico('i-cap')}</span><div><b>${tr('campus')}</b><small>${hm(t.at)}</small></div></div>`;
-      body += t.reqs.map((r, i) => `<div class="step bordered${r.st === 'declined' ? ' dim' : ''}"><span class="dot soft">${r.n[0]}</span>
+      body += `<div class="a-price">${ico('i-piggy')}${tr('youGet', { p: money(gain) })}</div>`;
+      body += `<div class="a-label">${tr('requests')}</div>`;
+      body += t.reqs.map((r, i) => `<div class="a-req${r.st === 'declined' ? ' a-dim' : ''}"><span class="a-av">${r.n[0]}</span>
         <div><b>${r.n}</b><small>★ ${r.rate} · ${tr('detour', { m: r.extra })} · ${money(r.gain)}</small></div>
         ${r.st === 'pending'
-          ? `<span class="dm-yn"><button type="button" class="dm-no" data-act="req" data-id="${t.id}" data-i="${i}" data-v="declined" aria-label="${tr('refuse')} ${r.n}">${ico('i-close')}</button><button type="button" class="dm-yes" data-act="req" data-id="${t.id}" data-i="${i}" data-v="accepted" aria-label="${tr('accept')} ${r.n}">${ico('i-check')}</button></span>`
-          : `<span class="chip s-mini${r.st === 'accepted' ? ' chip-green' : ' chip-grey'}">${tr(r.st)}</span>`}</div>`).join('');
-      body += `<div class="step"><span class="dot fill">${ico('i-car')}</span><div><b>${tr('you')}</b><small>${tr('home')} · ${hm(t.at + t.dur)}</small></div></div>`;
-      if (t.id === 't2' && st === 'confirmed') body += `<button type="button" class="s-btn dm-outline" data-act="chat" data-id="c2">${ico('i-msg')}${tr('groupChat')}</button>`;
+          ? `<span class="a-yn"><button type="button" class="a-no" data-act="req" data-id="${t.id}" data-i="${i}" data-v="declined" aria-label="${tr('refuse')} ${r.n}">${ico('i-close')}</button><button type="button" class="a-yes" data-act="req" data-id="${t.id}" data-i="${i}" data-v="accepted" aria-label="${tr('accept')} ${r.n}">${ico('i-check')}</button></span>`
+          : `<span class="a-chip ${r.st === 'accepted' ? 'ok' : 'off'}">${tr(r.st)}</span>`}</div>`).join('');
+      const kept = t.reqs.filter(r => r.st !== 'declined');
+      body += `<div class="a-steps">
+        <div class="a-step"><span class="a-dot fill">${ico('i-cap')}</span><div><b>${tr('campus')}</b><small>${tr('pickup')}</small></div><span class="r">${hm(t.at)}</span></div>
+        ${kept.map((r, i) => `<div class="a-step"><span class="a-dot">${i + 1}</span><div><b>${r.n}</b><small>${r.from}</small></div><span class="r">${hm(t.at + 8 + i * 7)}</span></div>`).join('')}
+        <div class="a-step"><span class="a-dot fill">${ico('i-car')}</span><div><b>${tr('you')}</b><small>${tr('home')}</small></div><span class="r">${hm(t.at + t.dur)}</span></div></div>`;
+      if (t.id === 't2' && st === 'confirmed') actions = `<button type="button" class="a-btn sec" data-act="chat" data-id="c2">${ico('i-msg')}${tr('groupChat')}</button>`;
     }
     const stops = t.role === 'p' ? 1 : t.reqs.filter(r => r.st !== 'declined').length;
-    return `${head(tripTitle(t))}<div class="dm-scroll dm-under-head">${map(stops)}<div class="trip-body">${body}</div></div>`;
+    return `${bar(tripTitle(t))}<div class="a-scroll flush">${map(stops)}<div class="a-sheet">${body}</div></div>
+      ${actions ? `<div class="a-actions">${actions}</div>` : ''}`;
   }
 
-  function convTitle(c) {
-    if (c.kind === 'trip') return tripTitle(trip(c.trip));
-    if (c.kind === 'group') return c.title;
-    return c.with;
-  }
+  const convTitle = c => (c.kind === 'trip' ? tripTitle(trip(c.trip)) : c.kind === 'group' ? c.title : c.with);
   function lastLine(c) {
     if (S.typing === c.id) return `<i>${tr('typing', { n: c.with })}</i>`;
     const m = c.msgs.at(-1);
+    if (!m) return tr('members', { n: c.n || 2 });
     const txt = m.k ? tr(m.k) : esc(m.txt);
-    return m.who ? (c.kind === 'dm' ? txt : `${m.who} : ${txt}`) : `${tr('you')} : ${txt}`;
+    if (!m.who) return `${tr('you')} : ${txt}`;
+    return c.kind === 'dm' ? txt : `${m.who} : ${txt}`;
   }
+  const convAv = c => `<span class="a-av">${c.kind === 'trip' ? ico('i-car-o') : c.kind === 'group' ? ico('i-users') : c.with[0]}</span>`;
 
   function screenMessages() {
-    const item = c => `<button type="button" class="item" data-act="chat" data-id="${c.id}">
-      <span class="av">${c.kind === 'trip' ? ico('i-car-o') : c.kind === 'group' ? ico('i-users') : c.with[0]}</span>
-      <div><b>${esc(convTitle(c))}</b><small>${c.kind === 'group' && !c.msgs.length ? tr('members', { n: c.n }) : lastLine(c)}</small></div>
-      ${c.unread ? `<span class="badge">${c.unread}</span>` : ''}</button>`;
+    const item = c => `<button type="button" class="a-list-item" data-act="chat" data-id="${c.id}">${convAv(c)}
+      <div class="txt"><b>${esc(convTitle(c))}</b><small>${lastLine(c)}</small></div>
+      ${c.unread ? `<span class="a-badge">${c.unread}</span>` : ''}</button>`;
     const sec = (kind, label) => {
       const cs = S.convs.filter(c => c.kind === kind);
-      return cs.length ? `<div class="msg-sub">${tr(label)}</div>${cs.map(item).join('')}` : '';
+      return cs.length ? `<div class="a-label">${tr(label)}</div>${cs.map(item).join('')}` : '';
     };
-    return `<div class="dm-scroll msg-list"><div class="s-row"><span class="s-hello">${tr('tMsg')}</span><span class="s-wallet">${ico('i-plus')}</span></div>
+    return `<div class="a-scroll"><div class="a-top"><div><h1>${tr('tMsg')}</h1></div></div>
       ${sec('trip', 'secTrips')}${sec('group', 'secGroups')}${sec('dm', 'secDm')}</div>`;
   }
 
@@ -350,83 +435,72 @@
     c.unread = 0;
     const bubbles = c.msgs.map(m => {
       const txt = m.k ? tr(m.k) : esc(m.txt);
-      return m.who
-        ? `<div class="dm-bub them">${c.kind !== 'dm' ? `<small>${m.who}</small>` : ''}${txt}</div>`
-        : `<div class="dm-bub me">${txt}</div>`;
-    }).join('') + (S.typing === id ? `<div class="dm-bub them dm-dots" aria-label="${tr('typing', { n: c.with })}"><span></span><span></span><span></span></div>` : '');
-    return `${head(convTitle(c))}
-      <div class="dm-scroll dm-under-head dm-chat" data-chat>${bubbles}</div>
-      <div class="dm-quick">${['q1', 'q2', 'q3'].map(q => `<button type="button" data-act="quick" data-q="${q}">${tr(q)}</button>`).join('')}</div>
-      <form class="dm-compose" data-chat-form="${id}">
-        <input type="text" maxlength="200" autocomplete="off" placeholder="${tr('typeMsg')}" aria-label="${tr('typeMsg')}">
+      return m.who ? `<div class="a-bub them">${c.kind !== 'dm' ? `<small>${m.who}</small>` : ''}${txt}</div>` : `<div class="a-bub me">${txt}</div>`;
+    }).join('') + (S.typing === id ? `<div class="a-bub them a-typing" aria-label="${tr('typing', { n: c.with })}"><span></span><span></span><span></span></div>` : '');
+    return `${bar(convTitle(c), convAv(c))}
+      <div class="a-chat">${bubbles}</div>
+      <div class="a-quick">${['q1', 'q2', 'q3'].map(q => `<button type="button" data-act="quick" data-q="${q}">${tr(q)}</button>`).join('')}</div>
+      <form class="a-compose" data-chat-form="${id}">
+        <input type="text" maxlength="200" autocomplete="off" enterkeyhint="send" placeholder="${tr('typeMsg')}" aria-label="${tr('typeMsg')}">
         <button type="submit" aria-label="${tr('send')}">${ico('i-arrow')}</button>
       </form>`;
   }
 
   function screenProfile() {
-    const sw = (act, on, label, sub) => `<button type="button" class="dm-set" data-act="${act}" role="switch" aria-checked="${on}">
-      <div><b>${label}</b>${sub ? `<small>${sub}</small>` : ''}</div><span class="dm-switch${on ? ' on' : ''}"></span></button>`;
-    return `<div class="dm-scroll">
-      <div class="dm-prof"><span class="dm-avatar">L</span><div><b>Léa Martin</b><small>${tr('school')}</small><small class="dm-rate">${tr('rating')}</small></div></div>
-      <div class="dm-stats">
+    const sw = (act, on, label, sub) => `<button type="button" class="a-set" data-act="${act}" role="switch" aria-checked="${on}">
+      <div><b>${label}</b>${sub ? `<small>${sub}</small>` : ''}</div><span class="a-switch${on ? ' on' : ''}"></span></button>`;
+    return `<div class="a-scroll">
+      <div class="a-prof"><span class="a-av">L</span><div><b>Léa Martin</b><small>${tr('school')}</small><small class="rate">${tr('rating')}</small></div></div>
+      <div class="a-stats">
         <div><b>23</b><small>${tr('stTrips')}</small></div>
         <div><b>41</b><small>${tr('stCo2')}</small></div>
         <div><b>${money(12.4)}</b><small>${tr('stWallet')}</small></div>
       </div>
-      <div class="msg-sub">${tr('roles')}</div>
-      <div class="dm-group">${sw('role-p', S.roles.passenger, tr('passenger'))}${sw('role-d', S.roles.driver, tr('driver'))}</div>
-      <div class="dm-group">${sw('pause', S.paused, tr('pauseMode'), tr('pauseSub'))}</div>
-      <div class="msg-sub">${tr('address')}</div>
-      <div class="dm-group"><div class="dm-set"><div><b>Rue de la Paix, Annecy</b><small>${ico('i-shield')}${tr('addrSub')}</small></div></div></div>
-      <button type="button" class="s-btn-link dm-reset" data-act="reset">${tr('reset')}</button>
+      <div class="a-label">${tr('roles')}</div>
+      <div class="a-group">${sw('role-p', S.roles.passenger, tr('passenger'))}${sw('role-d', S.roles.driver, tr('driver'))}</div>
+      <div class="a-group">${sw('pause', S.paused, tr('pauseMode'), tr('pauseSub'))}</div>
+      <div class="a-label">${tr('address')}</div>
+      <div class="a-group"><div class="a-set"><div><b>Rue de la Paix, Annecy</b><small>${ico('i-shield')}${tr('addrSub')}</small></div></div></div>
+      <button type="button" class="a-link" data-act="reset">${ico('i-reset')}${tr('reset')}</button>
     </div>`;
   }
 
   function screenRank() {
     const rows = [['Nathan', 31], ['Inès', 27], [tr('you'), 23, true], ['Hugo', 19], ['Chloé', 16], ['Malo', 12], ['Sarah', 9]];
-    return `${head(tr('rankTitle'))}<div class="dm-scroll dm-under-head">
-      <p class="s-sub" style="margin-bottom:8px">${tr('rankSub')}</p>
-      ${rows.map(([n, c, me], i) => `<div class="dm-rankrow${me ? ' me' : ''}"><span class="pos">${i + 1}</span><span class="av">${n[0]}</span><b>${n}</b><small>${tr('nTrips', { n: c })}</small></div>`).join('')}
+    return `${bar(tr('rankTitle'))}<div class="a-scroll"><p class="a-sub">${tr('rankSub')}</p>
+      ${rows.map(([n, c, me], i) => `<div class="a-rank${me ? ' me' : ''}"><span class="pos">${i + 1}</span><span class="a-av">${n[0]}</span><b>${n}</b><small>${tr('nTrips', { n: c })}</small></div>`).join('')}
     </div>`;
   }
 
   // ---------- Rendu ----------
-  let animMap = false;
-  function render(resetScroll) {
-    animMap = !!resetScroll;
-    const prev = root.querySelector('.dm-scroll');
-    const keep = !resetScroll && prev ? prev.scrollTop : 0;
-    const draft = root.querySelector('.dm-compose input')?.value || '';
-    const hadFocus = document.activeElement && document.activeElement.closest('.dm-compose');
-    let html;
-    switch (S.screen) {
-      case 'trip': html = screenTrip(S.param); break;
-      case 'messages': html = screenMessages(); break;
-      case 'chat': html = screenChat(S.param); break;
-      case 'profile': html = screenProfile(); break;
-      case 'rank': html = screenRank(); break;
-      default: html = screenHome();
-    }
+  function render(newScreen) {
+    const prev = root.querySelector('.a-scroll, .a-chat');
+    const keep = !newScreen && prev ? prev.scrollTop : 0;
+    const draft = root.querySelector('.a-compose input')?.value || '';
+    const hadFocus = !!document.activeElement?.closest('.a-compose');
+    const views = { trip: screenTrip, messages: screenMessages, chat: screenChat, profile: screenProfile, rank: screenRank };
+    const html = (views[S.screen] || screenHome)(S.param);
     const unread = S.convs.reduce((a, c) => a + c.unread, 0);
-    const active = S.screen === 'chat' || S.screen === 'messages' ? 'messages' : S.screen === 'profile' ? 'profile' : 'home';
-    const tabbar = S.screen === 'chat' ? '' : `<nav class="s-tabbar dm-tabbar">
-      <button type="button" data-act="tab" data-to="messages" class="${active === 'messages' ? 'on' : ''}">${ico('i-msg')}<span>${tr('tMsg')}</span>${unread ? `<i class="dm-dot">${unread}</i>` : ''}</button>
-      <button type="button" data-act="tab" data-to="home" class="${active === 'home' ? 'on' : ''}">${ico('i-car-o')}<span>${tr('tHome')}</span></button>
-      <button type="button" data-act="tab" data-to="profile" class="${active === 'profile' ? 'on' : ''}">${ico('i-user')}<span>${tr('tProfile')}</span></button>
-    </nav>`;
-    root.innerHTML = html + tabbar + '<div class="dm-toast" role="status" aria-live="polite"></div>';
-    const sc = root.querySelector('.dm-scroll');
+    const active = ['chat', 'messages'].includes(S.screen) ? 'messages' : S.screen === 'profile' ? 'profile' : 'home';
+    const tabBtn = (to, icon, label, extra = '') => `<button type="button" data-act="tab" data-to="${to}" class="${active === to ? 'on' : ''}"${active === to ? ' aria-current="page"' : ''}>${ico(icon)}<span>${tr(label)}</span>${extra}</button>`;
+    const tabbar = ['chat', 'trip'].includes(S.screen) ? '' : `<nav class="a-tabbar">
+      ${tabBtn('messages', 'i-msg', 'tMsg', unread ? `<i class="dot">${unread}</i>` : '')}${tabBtn('home', 'i-car-o', 'tHome')}${tabBtn('profile', 'i-user', 'tProfile')}</nav>`;
+    const statusBar = `<div class="a-status" aria-hidden="true"><span>9:41</span><span class="ic"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><span class="bat"><i></i></span></span></div>`;
+    root.classList.toggle('home-bg', !['trip', 'chat', 'rank'].includes(S.screen));
+    root.innerHTML = statusBar + `<div class="a-screen${newScreen ? '' : ' a-noanim'}">${html}</div>${tabbar}<div class="a-toast" role="status" aria-live="polite"></div>`;
+    const sc = root.querySelector('.a-chat') || root.querySelector('.a-scroll');
     if (sc) sc.scrollTop = S.screen === 'chat' ? sc.scrollHeight : keep;
-    const inp = root.querySelector('.dm-compose input');
+    const inp = root.querySelector('.a-compose input');
     if (inp) { inp.value = draft; if (hadFocus) inp.focus(); }
   }
 
   // ---------- Messages ----------
   function send(id, text) {
     const c = conv(id);
-    text = text.trim();
+    text = String(text).trim();
     if (!text) return;
     c.msgs.push({ txt: text });
+    if (c.with === 'Nathan') complete(3);
     render();
     const replies = ['r1', 'r2', 'r3', 'r4'];
     setTimeout(() => { S.typing = id; render(); }, 600);
@@ -449,14 +523,18 @@
       case 'go': go(b.dataset.to); break;
       case 'trip': go('trip', id); break;
       case 'week': S.week = +b.dataset.w; render(); break;
-      case 'pause': S.paused = !S.paused; render(); toast(tr(S.paused ? 'tPaused' : 'tResumed')); break;
+      case 'pause':
+        S.paused = !S.paused;
+        if (S.paused) complete(4);
+        render(); toast(tr(S.paused ? 'tPaused' : 'tResumed'));
+        break;
       case 'role-p': S.roles.passenger = !S.roles.passenger; render(); break;
       case 'role-d': S.roles.driver = !S.roles.driver; render(); break;
-      case 'accept': trip(id).status = 'confirmed'; render(); toast(tr('tConfirmed')); break;
+      case 'accept': trip(id).status = 'confirmed'; complete(1); render(); toast(tr('tConfirmed')); break;
       case 'refuse': trip(id).status = 'refused'; render(); toast(tr('tRefused')); break;
       case 'req': {
-        const t = trip(id);
-        t.reqs[+b.dataset.i].st = b.dataset.v;
+        trip(id).reqs[+b.dataset.i].st = b.dataset.v;
+        if (b.dataset.v === 'accepted') complete(2);
         render(); toast(tr(b.dataset.v === 'accepted' ? 'tAccepted' : 'tDeclined'));
         break;
       }
@@ -469,7 +547,7 @@
         break;
       }
       case 'quick': send(S.param, tr(b.dataset.q)); break;
-      case 'reset': S = fresh(); render(true); toast(tr('tReset')); break;
+      case 'reset': restart(); break;
     }
   });
   root.addEventListener('submit', e => {
@@ -482,11 +560,37 @@
     send(f.dataset.chatForm, v);
   });
 
-  // Le conducteur se rapproche (minuterie fictive)
-  setInterval(() => {
-    if (S.live > 0) { S.live--; if (S.screen === 'home') render(); }
-  }, 12000);
+  function restart() { S = fresh(); render(true); renderMission(); toast(tr('tReset')); }
+  document.addEventListener('click', e => { if (e.target.closest('[data-restart]')) { restart(); closeSheet(); } });
 
-  document.getElementById('langSelect')?.addEventListener('change', () => render());
+  // Le conducteur se rapproche (minuterie fictive)
+  setInterval(() => { if (S.live > 0) { S.live--; if (S.screen === 'home') render(); } }, 12000);
+
+  // ---------- Page : langue et panneau mission (mobile) ----------
+  function applyPage() {
+    document.documentElement.lang = lang;
+    document.title = tr('pageTitle');
+    document.querySelectorAll('[data-t]').forEach(el => { el.textContent = tr(el.dataset.t); });
+    root.setAttribute('aria-label', tr('appAria'));
+    const sel = document.getElementById('langSelect');
+    sel.value = lang; sel.setAttribute('aria-label', tr('lang'));
+  }
+  document.getElementById('langSelect').addEventListener('change', e => {
+    lang = LANGS.includes(e.target.value) ? e.target.value : 'fr';
+    store.set(lang);
+    applyPage(); render(); renderMission();
+  });
+
+  const sheet = document.getElementById('sheet');
+  const openSheet = () => { sheet.hidden = false; document.getElementById('sheetGo').focus(); };
+  function closeSheet() { sheet.hidden = true; }
+  document.getElementById('helpBtn').addEventListener('click', openSheet);
+  document.getElementById('sheetGo').addEventListener('click', closeSheet);
+  sheet.addEventListener('click', e => { if (e.target === sheet) closeSheet(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+
+  applyPage();
   render(true);
+  renderMission();
+  if (window.matchMedia('(max-width: 860px)').matches) openSheet();
 })();
