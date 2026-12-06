@@ -56,6 +56,7 @@
       <img src="assets/logo-h.png" alt="Uni-Moov" width="137" height="42">
     </a>
     <ul class="nav-links" id="navLinks">
+      <li><a href="#demo" data-i18n="nav.demo">Tester l'app</a></li>
       <li><a href="#fonctionnement" data-i18n="nav.how">Comment ça marche</a></li>
       <li><a href="#fonctionnalites" data-i18n="nav.app">L'app</a></li>
       <li><a href="#impact" data-i18n="nav.impact">Impact</a></li>
@@ -91,10 +92,10 @@
     <div class="hero-copy">
       <span class="chip"><svg><use href="#i-cap"/></svg><span data-i18n="hero.chip">Pré-lancement · Campus d'Annecy · début 2027</span></span>
       <h1 data-i18n="hero.title">Ton emploi du temps organise <span class="accent">aussi tes trajets.</span></h1>
-      <p class="hero-lead" data-i18n="hero.lead">Uni-Moov met en relation les étudiants qui vont au même campus, aux mêmes heures. Tu renseignes ton adresse, l'app te propose les bons trajets chaque semaine.</p>
+      <p class="hero-lead" data-i18n="hero.lead">Uni-Moov réunit les étudiants qui vont au même campus, aux mêmes heures. Tes trajets te sont proposés chaque semaine.</p>
       <div class="hero-actions">
         <a href="#preinscription" class="btn btn-primary"><span data-i18n="nav.signup">Me pré-inscrire</span><svg><use href="#i-arrow"/></svg></a>
-        <a href="#fonctionnalites" class="btn btn-outline"><svg><use href="#i-play"/></svg><span data-i18n="hero.demo">Découvrir l'app</span></a>
+        <a href="#demo" class="btn btn-outline"><svg><use href="#i-play"/></svg><span data-i18n="hero.demo">Tester l'app</span></a>
       </div>
       <div class="hero-meta">
         <span><svg><use href="#i-shield"/></svg><span data-i18n="hero.meta1">Réservé aux mails universitaires</span></span>
@@ -180,13 +181,40 @@
   </div>
 </section>
 
+<!-- ================= DÉMO INTERACTIVE ================= -->
+<section class="section section-soft demo" id="demo">
+  <div class="container demo-grid">
+    <div class="demo-copy">
+      <span class="eyebrow" data-i18n="demo.eyebrow">Démo interactive</span>
+      <h2 data-i18n="demo.title">Teste l'app dès maintenant</h2>
+      <p data-i18n="demo.lead">Touche l'écran comme sur ton téléphone. Les données sont fictives.</p>
+      <ol class="demo-tips">
+        <li><span>1</span><span data-i18n="demo.t1">Confirme un trajet « À confirmer »</span></li>
+        <li><span>2</span><span data-i18n="demo.t2">Accepte un passager sur ton trajet retour</span></li>
+        <li><span>3</span><span data-i18n="demo.t3">Envoie un message à Nathan</span></li>
+        <li><span>4</span><span data-i18n="demo.t4">Active le mode pause depuis ton profil</span></li>
+      </ol>
+      <a href="#preinscription" class="btn btn-primary demo-cta"><span data-i18n="demo.cta">Ça me plaît, je me pré-inscris</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="demo-visual">
+      <div class="halo" aria-hidden="true"></div>
+      <div class="demo-device">
+        <span class="demo-badge" data-i18n="demo.fake">Données fictives</span>
+        <div class="phone demo-phone">
+          <div class="screen dm" id="demoApp" data-i18n-aria="demo.aria" role="region" aria-label="Démo interactive de l'application Uni-Moov"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= PRÉ-INSCRIPTION (formulaire Microsoft Forms) ================= -->
 <section class="section prelaunch" id="preinscription">
   <div class="container prelaunch-grid">
     <div class="prelaunch-copy">
       <span class="eyebrow" data-i18n="pre.eyebrow">Pré-inscription</span>
       <h2 data-i18n="pre.title">Fais partie du pilote à Annecy</h2>
-      <p data-i18n="pre.lead">Uni-Moov démarre début 2027 sur le campus d'Annecy. Pour proposer les bons trajets dès le premier jour, nous avons besoin de savoir d'où tu viens et comment tu te déplaces.</p>
+      <p data-i18n="pre.lead">Lancement début 2027 à Annecy. Dis-nous d'où tu viens pour qu'on prépare les bons trajets.</p>
       <ul class="prelaunch-list">
         <li><svg aria-hidden="true"><use href="#i-clock"/></svg><span data-i18n="pre.b1">3 minutes, sans créer de compte</span></li>
         <li><svg aria-hidden="true"><use href="#i-users"/></svg><span data-i18n="pre.b2">Tu es prévenu·e en premier pour la bêta</span></li>
@@ -220,29 +248,28 @@
   <div class="container">
     <div class="section-head center">
       <span class="eyebrow" data-i18n="how.eyebrow">Comment ça marche</span>
-      <h2 data-i18n="how.title">Du premier clic au premier trajet, en quatre étapes</h2>
-      <p data-i18n="how.lead">Pas d'annonce à publier ni de recherche à refaire chaque matin : Uni-Moov s'occupe de trouver qui va au même endroit que toi, au même moment.</p>
+      <h2 data-i18n="how.title">Quatre étapes, c'est tout</h2>
     </div>
     <div class="steps">
       <article class="step-card">
         <div class="num">1</div>
         <h3 data-i18n="s1.t">Inscris-toi avec ton mail étudiant</h3>
-        <p data-i18n="s1.d">L'accès est réservé aux étudiants de l'USMB : tout le monde dans l'app est vérifié.</p>
+        <p data-i18n="s1.d">Réservé aux étudiants USMB vérifiés.</p>
       </article>
       <article class="step-card">
         <div class="num">2</div>
         <h3 data-i18n="s2.t">Dis-nous où tu habites</h3>
-        <p data-i18n="s2.d">Indique ton adresse et si tu as une voiture. Tu peux être passager, conducteur, ou les deux.</p>
+        <p data-i18n="s2.d">Passager, conducteur, ou les deux.</p>
       </article>
       <article class="step-card">
         <div class="num">3</div>
         <h3 data-i18n="s3.t">Reçois tes propositions</h3>
-        <p data-i18n="s3.d">Chaque semaine, l'app te propose des trajets avec un point de rendez-vous et le prix de ta part.</p>
+        <p data-i18n="s3.d">Chaque semaine : horaire, point de rendez-vous et prix.</p>
       </article>
       <article class="step-card">
         <div class="num">4</div>
         <h3 data-i18n="s4.t">Confirme et roule</h3>
-        <p data-i18n="s4.d">Une fois que vous avez accepté tous les deux, le trajet est confirmé. Tu suis l'arrivée du conducteur en direct.</p>
+        <p data-i18n="s4.d">Validé à deux, puis suivi en direct.</p>
       </article>
     </div>
   </div>
@@ -254,7 +281,6 @@
     <div class="section-head center">
       <span class="eyebrow" data-i18n="app.eyebrow">L'application</span>
       <h2 data-i18n="app.title">Pensée pour la vie étudiante</h2>
-      <p data-i18n="app.lead">Chaque écran répond à une vraie question du quotidien : à quelle heure, avec qui, où se retrouver, combien ça coûte.</p>
     </div>
 
     <!-- Feature 1 : propositions de trajet -->
@@ -262,12 +288,11 @@
       <div class="feature-text">
         <span class="eyebrow" data-i18n="f1.eyebrow">Propositions de trajet</span>
         <h3 data-i18n="f1.title">Le bon trajet, le bon point de rendez-vous</h3>
-        <p data-i18n="f1.lead">Uni-Moov calcule l'itinéraire, l'heure de passage de chacun et la part de frais. Le conducteur voit les demandes et les accepte en un geste.</p>
+        <p data-i18n="f1.lead">Itinéraire, heure de passage et part de frais : tout est calculé pour toi.</p>
         <ul class="checks">
-          <li><svg><use href="#i-check"/></svg><span data-i18n="f1.c1">Point de rendez-vous proposé, ou ramassage directement à ton adresse</span></li>
-          <li><svg><use href="#i-check"/></svg><span data-i18n="f1.c2">Prix affiché avant d'accepter : « Tu paies 1,12 € au plus »</span></li>
-          <li><svg><use href="#i-check"/></svg><span data-i18n="f1.c3">Note et retard moyen de chaque membre visibles</span></li>
-          <li><svg><use href="#i-check"/></svg><span data-i18n="f1.c4">Itinéraire détaillé avec l'heure de passage à chaque étape</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-i18n="f1.c1">Point de rendez-vous ou ramassage chez toi</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-i18n="f1.c2">Prix affiché avant d'accepter</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-i18n="f1.c3">Note et ponctualité de chaque membre</span></li>
         </ul>
       </div>
       <div class="feature-visual">
@@ -306,11 +331,10 @@
       <div class="feature-text">
         <span class="eyebrow" data-i18n="f2.eyebrow">Messages &amp; groupes</span>
         <h3 data-i18n="f2.title">Ta promo, ton équipage</h3>
-        <p data-i18n="f2.lead">Chaque trajet a sa conversation. Crée aussi des groupes avec ta promo ou ton asso pour rouler avec des têtes connues.</p>
+        <p data-i18n="f2.lead">Une discussion par trajet, et des groupes pour rouler avec ta promo ou ton asso.</p>
         <ul class="checks">
-          <li><svg><use href="#i-check"/></svg><span data-i18n="f2.c1">Une discussion par trajet, pour se caler en deux messages</span></li>
-          <li><svg><use href="#i-check"/></svg><span data-i18n="f2.c2">Groupes privés (ex. « Covoit' IAE ») et messages directs</span></li>
-          <li><svg><use href="#i-check"/></svg><span data-i18n="f2.c3">Ajoute ou retire des membres quand tu veux</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-i18n="f2.c1">Une discussion par trajet</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-i18n="f2.c2">Groupes privés et messages directs</span></li>
         </ul>
       </div>
       <div class="feature-visual">
@@ -343,9 +367,8 @@
       <div class="feature-text">
         <span class="eyebrow" data-i18n="f3.eyebrow">Cagnotte &amp; classement</span>
         <h3 data-i18n="f3.title">Ça s'additionne, et ça se voit</h3>
-        <p data-i18n="f3.lead">Ta cagnotte réunit ce que tu as gagné en conduisant et ce que tu dépenses en tant que passager. Le classement du campus récompense les plus réguliers.</p>
+        <p data-i18n="f3.lead">Ta cagnotte suit ce que tu gagnes et dépenses. Le classement récompense les plus réguliers.</p>
         <ul class="checks">
-          <li><svg><use href="#i-check"/></svg><span data-i18n="f3.c1">Cagnotte visible en permanence sur l'accueil</span></li>
           <li><svg><use href="#i-check"/></svg><span data-i18n="f3.c2">Classement mensuel par campus</span></li>
           <li><svg><use href="#i-check"/></svg><span data-i18n="f3.c3">Mode pause pour les vacances et les partiels</span></li>
         </ul>
@@ -388,29 +411,25 @@
     <div class="section-head center">
       <span class="eyebrow" data-i18n="imp.eyebrow">Notre impact</span>
       <h2 data-i18n="imp.title">Une performance sur trois fronts</h2>
-      <p data-i18n="imp.lead">Économique, sociale et environnementale : chaque trajet partagé compte sur les trois en même temps.</p>
     </div>
     <div class="impact-grid">
       <article class="impact-card">
         <div class="ico"><svg><use href="#i-euro"/></svg></div>
         <span class="kicker" data-i18n="i1.k">Économique</span>
         <h3 data-i18n="i1.t">Moins cher pour tout le monde</h3>
-        <p data-i18n="i1.d">Les frais de route sont partagés entre les passagers et le conducteur, au prorata du trajet de chacun.</p>
-        <ul><li data-i18n="i1.l1">Budget transport allégé pour les étudiants</li><li data-i18n="i1.l2">Le conducteur amortit son carburant</li><li data-i18n="i1.l3">Moins de pression sur le stationnement du campus</li></ul>
+        <p data-i18n="i1.d">Les frais sont partagés au prorata du trajet de chacun.</p>
       </article>
       <article class="impact-card featured">
         <div class="ico"><svg><use href="#i-heart"/></svg></div>
         <span class="kicker" data-i18n="i2.k">Social</span>
         <h3 data-i18n="i2.t">On arrive ensemble</h3>
-        <p data-i18n="i2.d">Le trajet devient un moment d'échange entre étudiants d'un même campus, d'une même promo ou d'une même asso.</p>
-        <ul><li data-i18n="i2.l1">Communauté 100 % vérifiée par mail universitaire</li><li data-i18n="i2.l2">Accès au campus facilité pour ceux sans voiture</li><li data-i18n="i2.l3">Charte de bonne conduite partagée</li></ul>
+        <p data-i18n="i2.d">Un trajet entre étudiants vérifiés du même campus.</p>
       </article>
       <article class="impact-card">
         <div class="ico"><svg><use href="#i-leaf"/></svg></div>
         <span class="kicker" data-i18n="i3.k">Environnemental</span>
         <h3 data-i18n="i3.t">Moins de voitures, moins de CO₂</h3>
-        <p data-i18n="i3.d">Remplir les sièges vides sur des trajets qui ont lieu de toute façon, c'est la façon la plus simple de réduire les émissions.</p>
-        <ul><li data-i18n="i3.l1">Moins de véhicules autour du campus aux heures de pointe</li><li data-i18n="i3.l2">Trajets optimisés pour limiter les détours</li><li data-i18n="i3.l3">Une alternative crédible en périurbain</li></ul>
+        <p data-i18n="i3.d">Des sièges vides remplis sur des trajets qui ont lieu de toute façon.</p>
       </article>
     </div>
   </div>
@@ -423,7 +442,7 @@
       <div>
         <span class="eyebrow" data-i18n="b2b.eyebrow">Pour les établissements</span>
         <h2 data-i18n="b2b.title">Faites d'Uni-Moov le covoiturage officiel de votre campus</h2>
-        <p class="lead" data-i18n="b2b.lead">Universités, écoles et collectivités : proposez à vos étudiants une solution de mobilité clé en main, aux couleurs de votre établissement.</p>
+        <p class="lead" data-i18n="b2b.lead">Une solution de mobilité clé en main pour vos étudiants, à vos couleurs.</p>
         <div class="actions">
           <div class="mail-pill">
             <svg aria-hidden="true"><use href="#i-mail"/></svg>
@@ -434,9 +453,9 @@
         </div>
       </div>
       <div class="b2b-list">
-        <div class="b2b-item"><svg><use href="#i-building"/></svg><div><b data-i18n="b1.t">Déploiement par campus</b><span data-i18n="b1.d">Accès réservé à votre domaine mail, points de rendez-vous adaptés à votre site.</span></div></div>
-        <div class="b2b-item"><svg><use href="#i-chart"/></svg><div><b data-i18n="b2.t">Tableau de bord mobilité</b><span data-i18n="b2.d">Suivez les trajets partagés et l'évolution des habitudes de déplacement.</span></div></div>
-        <div class="b2b-item"><svg><use href="#i-calendar"/></svg><div><b data-i18n="b3.t">Synchronisé avec les emplois du temps</b><span data-i18n="b3.d">Les trajets suivent le rythme réel des cours de vos étudiants.</span></div></div>
+        <div class="b2b-item"><svg><use href="#i-building"/></svg><div><b data-i18n="b1.t">Déploiement par campus</b><span data-i18n="b1.d">Accès par domaine mail, points de rendez-vous adaptés.</span></div></div>
+        <div class="b2b-item"><svg><use href="#i-chart"/></svg><div><b data-i18n="b2.t">Tableau de bord mobilité</b><span data-i18n="b2.d">Suivi des trajets partagés et des habitudes.</span></div></div>
+        <div class="b2b-item"><svg><use href="#i-calendar"/></svg><div><b data-i18n="b3.t">Synchronisé avec les emplois du temps</b><span data-i18n="b3.d">Les trajets suivent le rythme des cours.</span></div></div>
       </div>
     </div>
   </div>
@@ -452,31 +471,31 @@
     <div class="faq">
       <details>
         <summary><span data-i18n="q0">Quand l'app sera-t-elle disponible ?</span><span class="pm"><svg><use href="#i-plus"/></svg></span></summary>
-        <p data-i18n="a0">Un pilote démarre début 2027 sur le campus d'Annecy, avec une bêta réservée aux premiers inscrits. Pré-inscris-toi pour être prévenu·e en premier.</p>
+        <p data-i18n="a0">Début 2027 sur le campus d'Annecy, en bêta pour les premiers pré-inscrits.</p>
       </details>
       <details>
         <summary><span data-i18n="q1">Qui peut utiliser Uni-Moov ?</span><span class="pm"><svg><use href="#i-plus"/></svg></span></summary>
-        <p data-i18n="a1">Les étudiants de l'Université Savoie Mont Blanc qui se rendent sur le campus d'Annecy. L'inscription se fait avec ton adresse mail universitaire, ce qui garantit que tout le monde dans l'app est étudiant.</p>
+        <p data-i18n="a1">Les étudiants de l'USMB qui vont au campus d'Annecy, inscrits avec leur mail universitaire.</p>
       </details>
       <details>
         <summary><span data-i18n="q2">Comment est calculé le prix d'un trajet ?</span><span class="pm"><svg><use href="#i-plus"/></svg></span></summary>
-        <p data-i18n="a2">Les frais sont partagés au juste prix selon la distance parcourue par chaque passager. Tu vois toujours le montant maximum avant d'accepter un trajet, et tout passe par ta cagnotte.</p>
+        <p data-i18n="a2">Selon la distance de chacun. Tu vois le montant maximum avant d'accepter.</p>
       </details>
       <details>
         <summary><span data-i18n="q3">Faut-il avoir une voiture ?</span><span class="pm"><svg><use href="#i-plus"/></svg></span></summary>
-        <p data-i18n="a3">Non. Tu peux être uniquement passager. Si tu as une voiture, tu peux aussi proposer tes places et rentrer dans tes frais.</p>
+        <p data-i18n="a3">Non, tu peux être uniquement passager.</p>
       </details>
       <details>
         <summary><span data-i18n="q4">Que se passe-t-il si j'ai un empêchement ?</span><span class="pm"><svg><use href="#i-plus"/></svg></span></summary>
-        <p data-i18n="a4">Préviens ton équipage via la discussion du trajet. Pour les vacances ou les périodes sans cours, active le mode pause : tu ne recevras plus de propositions jusqu'à ton retour.</p>
+        <p data-i18n="a4">Préviens ton équipage dans la discussion. En vacances, active le mode pause.</p>
       </details>
       <details>
         <summary><span data-i18n="q5">Mon adresse est-elle visible par les autres ?</span><span class="pm"><svg><use href="#i-plus"/></svg></span></summary>
-        <p data-i18n="a5">Non, seule une position approximative est partagée tant que le trajet n'est pas confirmé. Tu peux aussi choisir un point de rendez-vous plutôt que d'être récupéré chez toi.</p>
+        <p data-i18n="a5">Non : seule une position approximative est visible avant confirmation.</p>
       </details>
       <details>
         <summary><span data-i18n="q6">Comment vous contacter ?</span><span class="pm"><svg><use href="#i-plus"/></svg></span></summary>
-        <p data-i18n="a6">Écris-nous à unimoov@proton.me ou envoie-nous un message sur Instagram (@uni.moov). On te répond rapidement.</p>
+        <p data-i18n="a6">unimoov@proton.me ou @uni.moov sur Instagram.</p>
       </details>
     </div>
   </div>
@@ -488,7 +507,7 @@
     <div class="cta-box">
       <svg class="car" aria-hidden="true"><use href="#i-car"/></svg>
       <h2 data-i18n="cta.title">Prêt·e à partager la route ?</h2>
-      <p data-i18n="cta.lead">Pré-inscris-toi : on te prévient en premier dès que le pilote démarre sur ton campus.</p>
+      <p data-i18n="cta.lead">On te prévient dès que le pilote démarre.</p>
       <div class="cta-actions"><a href="#preinscription" class="btn btn-white"><span data-i18n="cta.btn">Je me pré-inscris</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
       <a class="cta-social" href="https://www.instagram.com/uni.moov/" target="_blank" rel="noopener"><svg><use href="#i-insta"/></svg><span data-i18n="cta.insta">Suis-nous sur Instagram · @uni.moov</span></a>
     </div>
@@ -507,7 +526,7 @@
       </div>
       <div>
         <h4 data-i18n="foot.product">Produit</h4>
-        <ul><li><a href="#fonctionnement" data-i18n="nav.how">Comment ça marche</a></li><li><a href="#fonctionnalites" data-i18n="app.eyebrow">L'application</a></li><li><a href="#impact" data-i18n="nav.impact">Impact</a></li><li><a href="#etablissements" data-i18n="nav.schools">Établissements</a></li></ul>
+        <ul><li><a href="#demo" data-i18n="nav.demo">Tester l'app</a></li><li><a href="#fonctionnement" data-i18n="nav.how">Comment ça marche</a></li><li><a href="#fonctionnalites" data-i18n="app.eyebrow">L'application</a></li><li><a href="#impact" data-i18n="nav.impact">Impact</a></li><li><a href="#etablissements" data-i18n="nav.schools">Établissements</a></li></ul>
       </div>
       <div>
         <h4 data-i18n="foot.help">Aide</h4>
@@ -530,5 +549,6 @@
 
 <script src="i18n.js"></script>
 <script src="script.js"></script>
+<script src="demo.js"></script>
 </body>
 </html>
