@@ -423,11 +423,6 @@ window.UM_I18N = {
       "a5": "No: only an approximate location is visible before confirmation.",
       "a6": "unimoov@proton.me or @uni.moov on Instagram.",
       "cta.lead": "We'll let you know as soon as the pilot starts.",
-      "demo.eyebrow": "Interactive demo", "demo.title": "Try the app right now",
-      "demo.lead": "Tap the screen just like on your phone. All data is fictional.",
-      "demo.t1": "Confirm a ride marked “To confirm”", "demo.t2": "Accept a passenger on your return ride",
-      "demo.t3": "Send a message to Nathan", "demo.t4": "Turn on pause mode from your profile",
-      "demo.cta": "I like it, pre-register me", "demo.fake": "Fictional data", "demo.aria": "Interactive demo of the Uni-Moov app"
     },
     es: {
       "nav.demo": "Probar la app", "hero.demo": "Probar la app",
@@ -453,11 +448,6 @@ window.UM_I18N = {
       "a5": "No: solo se ve una ubicación aproximada antes de confirmar.",
       "a6": "unimoov@proton.me o @uni.moov en Instagram.",
       "cta.lead": "Te avisamos en cuanto empiece el piloto.",
-      "demo.eyebrow": "Demo interactiva", "demo.title": "Prueba la app ahora mismo",
-      "demo.lead": "Toca la pantalla como en tu móvil. Los datos son ficticios.",
-      "demo.t1": "Confirma un trayecto «Por confirmar»", "demo.t2": "Acepta un pasajero en tu trayecto de vuelta",
-      "demo.t3": "Envía un mensaje a Nathan", "demo.t4": "Activa el modo pausa desde tu perfil",
-      "demo.cta": "Me gusta, me preinscribo", "demo.fake": "Datos ficticios", "demo.aria": "Demo interactiva de la app Uni-Moov"
     },
     it: {
       "nav.demo": "Prova l'app", "hero.demo": "Prova l'app",
@@ -483,11 +473,6 @@ window.UM_I18N = {
       "a5": "No: prima della conferma è visibile solo una posizione approssimativa.",
       "a6": "unimoov@proton.me o @uni.moov su Instagram.",
       "cta.lead": "Ti avvisiamo appena parte il progetto pilota.",
-      "demo.eyebrow": "Demo interattiva", "demo.title": "Prova l'app subito",
-      "demo.lead": "Tocca lo schermo come sul tuo telefono. I dati sono fittizi.",
-      "demo.t1": "Conferma un tragitto «Da confermare»", "demo.t2": "Accetta un passeggero sul tuo ritorno",
-      "demo.t3": "Invia un messaggio a Nathan", "demo.t4": "Attiva la modalità pausa dal profilo",
-      "demo.cta": "Mi piace, mi preiscrivo", "demo.fake": "Dati fittizi", "demo.aria": "Demo interattiva dell'app Uni-Moov"
     },
     de: {
       "nav.demo": "App testen", "hero.demo": "App testen",
@@ -513,11 +498,6 @@ window.UM_I18N = {
       "a5": "Nein: Vor der Bestätigung ist nur ein ungefährer Standort sichtbar.",
       "a6": "unimoov@proton.me oder @uni.moov auf Instagram.",
       "cta.lead": "Wir sagen dir Bescheid, sobald das Pilotprojekt startet.",
-      "demo.eyebrow": "Interaktive Demo", "demo.title": "Teste die App jetzt",
-      "demo.lead": "Tippe auf den Bildschirm wie auf deinem Handy. Alle Daten sind fiktiv.",
-      "demo.t1": "Bestätige eine Fahrt „Zu bestätigen“", "demo.t2": "Nimm eine Mitfahrerin auf deiner Rückfahrt an",
-      "demo.t3": "Schreib Nathan eine Nachricht", "demo.t4": "Aktiviere den Pausenmodus im Profil",
-      "demo.cta": "Gefällt mir, ich melde mich vor", "demo.fake": "Fiktive Daten", "demo.aria": "Interaktive Demo der Uni-Moov-App"
     }
   };
   const all = window.UM_I18N = window.UM_I18N || {};
